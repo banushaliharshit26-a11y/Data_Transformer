@@ -66,11 +66,15 @@ WHERE Amount > (
 - Learn SQL subqueries.
 - Improve MySQL query-writing skills.
 
+## 📁 Project Structure
+
+```text
+│
+├── README.md
+├── output.txt
+└── main.sql
+```
 ## 👨‍💻 Author
 **Harshit Bhanushali**
-
-GitHub: [banushaliharshit26-a11y](https://github.com/banushaliharshit26-a11y)
-
 ---
 
-⭐ If you find this project useful, feel free to explore it and learn from it.
