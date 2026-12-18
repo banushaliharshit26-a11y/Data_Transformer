@@ -1,0 +1,386 @@
+mysql> CREATE DATABASE Data_Transformer;
+Query OK, 1 row affected (0.03 sec)
+
+mysql>
+mysql> USE Data_Transformer;
+Database changed
+mysql>
+mysql> CREATE TABLE Customers(
+    ->     CustomerID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     FirstName VARCHAR(50) NOT NULL,
+    ->     LastName VARCHAR(25) NOT NULL,
+    ->     Email VARCHAR(50) NOT NULL,
+    ->     RegistrationDate DATE NOT NULL
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> INSERT INTO Customers (FirstName, LastName, Email, RegistrationDate)
+    -> VALUES
+    -> ('Rahul', 'Sharma', 'rahul@gmail.com', '2026-01-10'),
+    -> ('Priya', 'Patel', 'priya@gmail.com', '2026-01-12'),
+    -> ('Amit', 'Verma', 'amit@gmail.com', '2026-01-15'),
+    -> ('Neha', 'Shah', 'neha@gmail.com', '2026-01-18'),
+    -> ('Rohit', 'Mehta', 'rohit@gmail.com', '2026-01-20'),
+    -> ('Karan', 'Joshi', 'karan@gmail.com', '2026-01-22'),
+    -> ('Pooja', 'Desai', 'pooja@gmail.com', '2026-01-25'),
+    -> ('Vikas', 'Yadav', 'vikas@gmail.com', '2026-02-01'),
+    -> ('Anjali', 'Trivedi', 'anjali@gmail.com', '2026-02-05'),
+    -> ('Harsh', 'Dave', 'harsh@gmail.com', '2026-02-10');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> CREATE TABLE Orders(
+    ->     OrderID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     CustomerID INT NOT NULL,
+    ->     OrderDate DATE NOT NULL,
+    ->     TotalAmount DECIMAL(10,2) NOT NULL,
+    ->     FOREIGN KEY(CustomerID) REFERENCES Customers(CustomerID)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql>
+mysql> INSERT INTO Orders (CustomerID, OrderDate, TotalAmount)
+    -> VALUES
+    -> (1, '2026-02-01', 2500.00),
+    -> (2, '2026-02-03', 4500.00),
+    -> (3, '2026-02-05', 1200.00),
+    -> (4, '2026-02-07', 3200.00),
+    -> (5, '2026-02-10', 5500.00),
+    -> (6, '2026-02-12', 1800.00),
+    -> (7, '2026-02-15', 6700.00),
+    -> (8, '2026-02-18', 2100.00),
+    -> (9, '2026-02-20', 3900.00),
+    -> (10, '2026-02-25', 4800.00);
+Query OK, 10 rows affected (0.00 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> CREATE TABLE Employees(
+    ->     EmployeeID INT AUTO_INCREMENT PRIMARY KEY,
+    ->     FirstName VARCHAR(50) NOT NULL,
+    ->     LastName VARCHAR(30) NOT NULL,
+    ->     Department VARCHAR(15) NOT NULL,
+    ->     HireDate DATE NOT NULL,
+    ->     Salary DECIMAL(10,2) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql>
+mysql> INSERT INTO Employees (FirstName, LastName, Department, HireDate, Salary)
+    -> VALUES
+    -> ('Raj', 'Sharma', 'IT', '2023-01-10', 35000.00),
+    -> ('Priya', 'Patel', 'HR', '2022-05-15', 30000.00),
+    -> ('Amit', 'Verma', 'Sales', '2024-02-20', 28000.00),
+    -> ('Neha', 'Shah', 'Finance', '2021-08-12', 42000.00),
+    -> ('Rohit', 'Mehta', 'IT', '2023-06-18', 38000.00),
+    -> ('Karan', 'Joshi', 'Marketing', '2022-11-25', 32000.00),
+    -> ('Pooja', 'Desai', 'HR', '2024-01-05', 29000.00),
+    -> ('Vikas', 'Yadav', 'Sales', '2020-09-10', 45000.00),
+    -> ('Anjali', 'Trivedi', 'Finance', '2023-03-15', 40000.00),
+    -> ('Harsh', 'Dave', 'IT', '2024-07-01',15000.00);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM Customers INNER JOIN Orders ON Customers.CustomerID = Orders.OrderID;
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+| CustomerID | FirstName | LastName | Email            | RegistrationDate | OrderID | CustomerID | OrderDate  | TotalAmount |
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+|          1 | Rahul     | Sharma   | rahul@gmail.com  | 2026-01-10       |       1 |          1 | 2026-02-01 |     2500.00 |
+|          2 | Priya     | Patel    | priya@gmail.com  | 2026-01-12       |       2 |          2 | 2026-02-03 |     4500.00 |
+|          3 | Amit      | Verma    | amit@gmail.com   | 2026-01-15       |       3 |          3 | 2026-02-05 |     1200.00 |
+|          4 | Neha      | Shah     | neha@gmail.com   | 2026-01-18       |       4 |          4 | 2026-02-07 |     3200.00 |
+|          5 | Rohit     | Mehta    | rohit@gmail.com  | 2026-01-20       |       5 |          5 | 2026-02-10 |     5500.00 |
+|          6 | Karan     | Joshi    | karan@gmail.com  | 2026-01-22       |       6 |          6 | 2026-02-12 |     1800.00 |
+|          7 | Pooja     | Desai    | pooja@gmail.com  | 2026-01-25       |       7 |          7 | 2026-02-15 |     6700.00 |
+|          8 | Vikas     | Yadav    | vikas@gmail.com  | 2026-02-01       |       8 |          8 | 2026-02-18 |     2100.00 |
+|          9 | Anjali    | Trivedi  | anjali@gmail.com | 2026-02-05       |       9 |          9 | 2026-02-20 |     3900.00 |
+|         10 | Harsh     | Dave     | harsh@gmail.com  | 2026-02-10       |      10 |         10 | 2026-02-25 |     4800.00 |
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT * FROM Customers LEFT JOIN Orders ON Customers.CustomerID = Orders.OrderID;
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+| CustomerID | FirstName | LastName | Email            | RegistrationDate | OrderID | CustomerID | OrderDate  | TotalAmount |
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+|          1 | Rahul     | Sharma   | rahul@gmail.com  | 2026-01-10       |       1 |          1 | 2026-02-01 |     2500.00 |
+|          2 | Priya     | Patel    | priya@gmail.com  | 2026-01-12       |       2 |          2 | 2026-02-03 |     4500.00 |
+|          3 | Amit      | Verma    | amit@gmail.com   | 2026-01-15       |       3 |          3 | 2026-02-05 |     1200.00 |
+|          4 | Neha      | Shah     | neha@gmail.com   | 2026-01-18       |       4 |          4 | 2026-02-07 |     3200.00 |
+|          5 | Rohit     | Mehta    | rohit@gmail.com  | 2026-01-20       |       5 |          5 | 2026-02-10 |     5500.00 |
+|          6 | Karan     | Joshi    | karan@gmail.com  | 2026-01-22       |       6 |          6 | 2026-02-12 |     1800.00 |
+|          7 | Pooja     | Desai    | pooja@gmail.com  | 2026-01-25       |       7 |          7 | 2026-02-15 |     6700.00 |
+|          8 | Vikas     | Yadav    | vikas@gmail.com  | 2026-02-01       |       8 |          8 | 2026-02-18 |     2100.00 |
+|          9 | Anjali    | Trivedi  | anjali@gmail.com | 2026-02-05       |       9 |          9 | 2026-02-20 |     3900.00 |
+|         10 | Harsh     | Dave     | harsh@gmail.com  | 2026-02-10       |      10 |         10 | 2026-02-25 |     4800.00 |
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT * from Customers RIGHT JOIN Orders ON  Customers.CustomerID = Orders.OrderID;
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+| CustomerID | FirstName | LastName | Email            | RegistrationDate | OrderID | CustomerID | OrderDate  | TotalAmount |
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+|          1 | Rahul     | Sharma   | rahul@gmail.com  | 2026-01-10       |       1 |          1 | 2026-02-01 |     2500.00 |
+|          2 | Priya     | Patel    | priya@gmail.com  | 2026-01-12       |       2 |          2 | 2026-02-03 |     4500.00 |
+|          3 | Amit      | Verma    | amit@gmail.com   | 2026-01-15       |       3 |          3 | 2026-02-05 |     1200.00 |
+|          4 | Neha      | Shah     | neha@gmail.com   | 2026-01-18       |       4 |          4 | 2026-02-07 |     3200.00 |
+|          5 | Rohit     | Mehta    | rohit@gmail.com  | 2026-01-20       |       5 |          5 | 2026-02-10 |     5500.00 |
+|          6 | Karan     | Joshi    | karan@gmail.com  | 2026-01-22       |       6 |          6 | 2026-02-12 |     1800.00 |
+|          7 | Pooja     | Desai    | pooja@gmail.com  | 2026-01-25       |       7 |          7 | 2026-02-15 |     6700.00 |
+|          8 | Vikas     | Yadav    | vikas@gmail.com  | 2026-02-01       |       8 |          8 | 2026-02-18 |     2100.00 |
+|          9 | Anjali    | Trivedi  | anjali@gmail.com | 2026-02-05       |       9 |          9 | 2026-02-20 |     3900.00 |
+|         10 | Harsh     | Dave     | harsh@gmail.com  | 2026-02-10       |      10 |         10 | 2026-02-25 |     4800.00 |
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT * from Customers RIGHT JOIN Orders ON  Customers.CustomerID = Orders.OrderID UNION
+    -> SELECT * FROM Customers LEFT JOIN Orders ON Customers.CustomerID = Orders.OrderID;
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+| CustomerID | FirstName | LastName | Email            | RegistrationDate | OrderID | CustomerID | OrderDate  | TotalAmount |
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+|          1 | Rahul     | Sharma   | rahul@gmail.com  | 2026-01-10       |       1 |          1 | 2026-02-01 |     2500.00 |
+|          2 | Priya     | Patel    | priya@gmail.com  | 2026-01-12       |       2 |          2 | 2026-02-03 |     4500.00 |
+|          3 | Amit      | Verma    | amit@gmail.com   | 2026-01-15       |       3 |          3 | 2026-02-05 |     1200.00 |
+|          4 | Neha      | Shah     | neha@gmail.com   | 2026-01-18       |       4 |          4 | 2026-02-07 |     3200.00 |
+|          5 | Rohit     | Mehta    | rohit@gmail.com  | 2026-01-20       |       5 |          5 | 2026-02-10 |     5500.00 |
+|          6 | Karan     | Joshi    | karan@gmail.com  | 2026-01-22       |       6 |          6 | 2026-02-12 |     1800.00 |
+|          7 | Pooja     | Desai    | pooja@gmail.com  | 2026-01-25       |       7 |          7 | 2026-02-15 |     6700.00 |
+|          8 | Vikas     | Yadav    | vikas@gmail.com  | 2026-02-01       |       8 |          8 | 2026-02-18 |     2100.00 |
+|          9 | Anjali    | Trivedi  | anjali@gmail.com | 2026-02-05       |       9 |          9 | 2026-02-20 |     3900.00 |
+|         10 | Harsh     | Dave     | harsh@gmail.com  | 2026-02-10       |      10 |         10 | 2026-02-25 |     4800.00 |
++------------+-----------+----------+------------------+------------------+---------+------------+------------+-------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT FirstName,LastName FROM Customers WHERE CustomerID IN (SELECT CustomerID FROM Orders WHERE TotalAmount > (SELECT AVG(TotalAmount) FROM Orders));
++-----------+----------+
+| FirstName | LastName |
++-----------+----------+
+| Priya     | Patel    |
+| Rohit     | Mehta    |
+| Pooja     | Desai    |
+| Anjali    | Trivedi  |
+| Harsh     | Dave     |
++-----------+----------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql>
+mysql> SELECT * FROM Employees AS e WHERE Salary > (SELECT AVG(Salary) FROM Employees AS ee WHERE e.Department = ee.Department);
++------------+-----------+----------+------------+------------+----------+
+| EmployeeID | FirstName | LastName | Department | HireDate   | Salary   |
++------------+-----------+----------+------------+------------+----------+
+|          1 | Raj       | Sharma   | IT         | 2023-01-10 | 35000.00 |
+|          2 | Priya     | Patel    | HR         | 2022-05-15 | 30000.00 |
+|          4 | Neha      | Shah     | Finance    | 2021-08-12 | 42000.00 |
+|          5 | Rohit     | Mehta    | IT         | 2023-06-18 | 38000.00 |
+|          8 | Vikas     | Yadav    | Sales      | 2020-09-10 | 45000.00 |
++------------+-----------+----------+------------+------------+----------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT YEAR(OrderDate) AS YEARS , MONTH(OrderDate) AS MONTHS FROM Orders;
++-------+--------+
+| YEARS | MONTHS |
++-------+--------+
+|  2026 |      2 |
+|  2026 |      2 |
+|  2026 |      2 |
+|  2026 |      2 |
+|  2026 |      2 |
+|  2026 |      2 |
+|  2026 |      2 |
+|  2026 |      2 |
+|  2026 |      2 |
+|  2026 |      2 |
++-------+--------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT DATEDIFF('2026-12-13',OrderDate) AS Different_In_Days FROM Orders;
++-------------------+
+| Different_In_Days |
++-------------------+
+|               315 |
+|               313 |
+|               311 |
+|               309 |
+|               306 |
+|               304 |
+|               301 |
+|               298 |
+|               296 |
+|               291 |
++-------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT DATE_FORMAT(OrderDate, '%d-%M-%Y') AS Format_datas FROM Orders;
++------------------+
+| Format_datas     |
++------------------+
+| 01-February-2026 |
+| 03-February-2026 |
+| 05-February-2026 |
+| 07-February-2026 |
+| 10-February-2026 |
+| 12-February-2026 |
+| 15-February-2026 |
+| 18-February-2026 |
+| 20-February-2026 |
+| 25-February-2026 |
++------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT CONCAT(FirstName,'',LastName) AS FULL_NAME FROM Customers;
++---------------+
+| FULL_NAME     |
++---------------+
+| RahulSharma   |
+| PriyaPatel    |
+| AmitVerma     |
+| NehaShah      |
+| RohitMehta    |
+| KaranJoshi    |
+| PoojaDesai    |
+| VikasYadav    |
+| AnjaliTrivedi |
+| HarshDave     |
++---------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT REPLACE(FirstName,'Rahul', 'Meet' ) AS NAME_change FROM Customers;
++-------------+
+| NAME_change |
++-------------+
+| Meet        |
+| Priya       |
+| Amit        |
+| Neha        |
+| Rohit       |
+| Karan       |
+| Pooja       |
+| Vikas       |
+| Anjali      |
+| Harsh       |
++-------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT UPPER(FirstName) AS Uppercase_FristName , lower(LastName) AS Lowercase_LastName FROM Customers;
++---------------------+--------------------+
+| Uppercase_FristName | Lowercase_LastName |
++---------------------+--------------------+
+| RAHUL               | sharma             |
+| PRIYA               | patel              |
+| AMIT                | verma              |
+| NEHA                | shah               |
+| ROHIT               | mehta              |
+| KARAN               | joshi              |
+| POOJA               | desai              |
+| VIKAS               | yadav              |
+| ANJALI              | trivedi            |
+| HARSH               | dave               |
++---------------------+--------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT TRIM(Email) FROM Customers;
++------------------+
+| TRIM(Email)      |
++------------------+
+| rahul@gmail.com  |
+| priya@gmail.com  |
+| amit@gmail.com   |
+| neha@gmail.com   |
+| rohit@gmail.com  |
+| karan@gmail.com  |
+| pooja@gmail.com  |
+| vikas@gmail.com  |
+| anjali@gmail.com |
+| harsh@gmail.com  |
++------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT SUM(TotalAmount) AS Sum_TotalAmount FROM Orders;
++-----------------+
+| Sum_TotalAmount |
++-----------------+
+|        36200.00 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql>
+mysql> SELECT * ,RANK() OVER (ORDER BY TotalAmount) AS RANKING_TOTAL_AMOUNT FROM Orders;
++---------+------------+------------+-------------+----------------------+
+| OrderID | CustomerID | OrderDate  | TotalAmount | RANKING_TOTAL_AMOUNT |
++---------+------------+------------+-------------+----------------------+
+|       3 |          3 | 2026-02-05 |     1200.00 |                    1 |
+|       6 |          6 | 2026-02-12 |     1800.00 |                    2 |
+|       8 |          8 | 2026-02-18 |     2100.00 |                    3 |
+|       1 |          1 | 2026-02-01 |     2500.00 |                    4 |
+|       4 |          4 | 2026-02-07 |     3200.00 |                    5 |
+|       9 |          9 | 2026-02-20 |     3900.00 |                    6 |
+|       2 |          2 | 2026-02-03 |     4500.00 |                    7 |
+|      10 |         10 | 2026-02-25 |     4800.00 |                    8 |
+|       5 |          5 | 2026-02-10 |     5500.00 |                    9 |
+|       7 |          7 | 2026-02-15 |     6700.00 |                   10 |
++---------+------------+------------+-------------+----------------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT TotalAmount ,
+    -> CASE
+    -> WHEN TotalAmount >= 2000 THEN '20% DISCOUNT'
+    -> WHEN TotalAmount >= 1000 THEN '10% DISCOUNT'
+    -> WHEN TotalAmount >= 500 THEN '5% DISCOUNT'
+    -> ELSE 'NO DISOUNT'
+    -> END AS DISCOUNT
+    -> FROM Orders;
++-------------+--------------+
+| TotalAmount | DISCOUNT     |
++-------------+--------------+
+|     2500.00 | 20% DISCOUNT |
+|     4500.00 | 20% DISCOUNT |
+|     1200.00 | 10% DISCOUNT |
+|     3200.00 | 20% DISCOUNT |
+|     5500.00 | 20% DISCOUNT |
+|     1800.00 | 10% DISCOUNT |
+|     6700.00 | 20% DISCOUNT |
+|     2100.00 | 20% DISCOUNT |
+|     3900.00 | 20% DISCOUNT |
+|     4800.00 | 20% DISCOUNT |
++-------------+--------------+
+10 rows in set (0.00 sec)
+
+mysql>
+mysql> SELECT Salary ,
+    -> CASE
+    -> WHEN Salary >= 35000 THEN 'High'
+    -> WHEN Salary >= 25000 THEN 'Medium'
+    -> ELSE 'Low'
+    -> END AS DISCOUNT
+    -> FROM Employees;
++----------+----------+
+| Salary   | DISCOUNT |
++----------+----------+
+| 35000.00 | High     |
+| 30000.00 | Medium   |
+| 28000.00 | Medium   |
+| 42000.00 | High     |
+| 38000.00 | High     |
+| 32000.00 | Medium   |
+| 29000.00 | Medium   |
+| 45000.00 | High     |
+| 40000.00 | High     |
+| 15000.00 | Low      |
++----------+----------+
+10 rows in set (0.00 sec)
